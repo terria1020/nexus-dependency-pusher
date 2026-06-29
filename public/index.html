@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dependency Pusher</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Dependency Pusher</h1>
+        <p>stage → verify → pack → publish 흐름을 같은 CLI 이벤트로 실행합니다.</p>
+      </div>
+      <div class="mode" role="tablist" aria-label="mode">
+        <button class="active" data-mode="stage">Stage</button>
+        <button data-mode="verify">Verify</button>
+        <button data-mode="pack">Pack</button>
+        <button data-mode="publish">Publish</button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <form id="job-form" class="panel">
+        <div class="field stage-only">
+          <label for="ecosystem">Ecosystem</label>
+          <select id="ecosystem">
+            <option value="npm">npm</option>
+            <option value="maven">maven</option>
+          </select>
+        </div>
+        <div class="field stage-only">
+          <label for="project">Project path</label>
+          <input id="project" placeholder="/Users/.../project">
+        </div>
+        <div class="field stage-only">
+          <label for="out">Staging output</label>
+          <input id="out" placeholder="./staging/npm">
+        </div>
+        <div class="field maven-only">
+          <label for="phase">Maven phase</label>
+          <input id="phase" value="verify">
+        </div>
+        <div class="field maven-only">
+          <label for="goals">Maven goals</label>
+          <input id="goals" placeholder="clean package -Dmaven.test.skip=true">
+        </div>
+        <div class="field maven-only">
+          <label>Maven runner</label>
+          <div class="segmented" role="radiogroup" aria-label="Maven runner">
+            <button type="button" class="active" data-maven-runner="system">System Maven</button>
+            <button type="button" data-maven-runner="wrapper">Maven Wrapper</button>
+          </div>
+          <p class="hint">Default is system Maven. Choose wrapper to run ./mvnw from the project root.</p>
+        </div>
+        <div class="field maven-only check-field">
+          <input id="skipBuild" type="checkbox">
+          <label for="skipBuild">Skip Maven build and harvest existing repository</label>
+        </div>
+        <div class="field common-staging">
+          <label for="staging">Staging path</label>
+          <input id="staging" placeholder="./staging/npm">
+        </div>
+        <div class="field publish-only">
+          <label for="publishInputType">Publish input</label>
+          <select id="publishInputType">
+            <option value="staging">Staging directory</option>
+            <option value="bundle">Bundle tar</option>
+          </select>
+        </div>
+        <div class="field publish-bundle-only">
+          <label for="bundle">Bundle tar path</label>
+          <input id="bundle" placeholder="./npm-bundle.tar">
+        </div>
+        <div class="field publish-bundle-only">
+          <label for="extractDir">Extract directory</label>
+          <input id="extractDir" placeholder="optional; defaults to temp dir">
+        </div>
+        <div class="field pack-only">
+          <label for="bundleOut">Bundle path</label>
+          <input id="bundleOut" placeholder="./dependency-bundle.tar">
+        </div>
+        <div class="field publish-only">
+          <label for="nexusUrl">Nexus URL</label>
+          <input id="nexusUrl" placeholder="http://10.0.0.5:8081">
+        </div>
+        <div class="field publish-only">
+          <label for="repo">Repository</label>
+          <input id="repo" placeholder="npm-hosted or maven-hosted">
+        </div>
+        <div class="field publish-only">
+          <label for="username">Username</label>
+          <input id="username" autocomplete="username" placeholder="admin">
+        </div>
+        <div class="field publish-only">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password">
+        </div>
+        <button class="run" type="submit">Run</button>
+      </form>
+
+      <section class="status">
+        <div class="summary">
+          <div>
+            <span class="label">Phase</span>
+            <strong id="phaseLabel">idle</strong>
+          </div>
+          <div>
+            <span class="label">Progress</span>
+            <strong id="countLabel">0/0</strong>
+          </div>
+          <div>
+            <span class="label">Bytes</span>
+            <strong id="bytesLabel">-</strong>
+          </div>
+          <div>
+            <span class="label">Status</span>
+            <strong id="statusLabel">ready</strong>
+          </div>
+        </div>
+        <div class="progress-row">
+          <span class="label">Items</span>
+          <div class="progress"><span id="bar"></span></div>
+        </div>
+        <div class="progress-row">
+          <span class="label">Bytes</span>
+          <div class="progress byte-progress"><span id="byteBar"></span></div>
+        </div>
+        <ol id="events" class="events"></ol>
+      </section>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

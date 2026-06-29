@@ -1,0 +1,16 @@
+{
+  "name": "dependency-pusher",
+  "version": "0.1.0",
+  "description": "Air-gap dependency staging, bundling, publishing, and local UI",
+  "type": "module",
+  "bin": {
+    "dependency-pusher": "./bin/dependency-pusher.js"
+  },
+  "scripts": {
+    "cli": "node ./bin/dependency-pusher.js",
+    "ui": "node ./bin/dependency-pusher.js ui"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

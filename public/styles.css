@@ -1,0 +1,265 @@
+:root {
+  --bg: #f5f7f8;
+  --panel: #ffffff;
+  --text: #1d252c;
+  --muted: #60707d;
+  --line: #d8e0e5;
+  --accent: #166b8f;
+  --accent-2: #148564;
+  --danger: #b23b3b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", Arial, sans-serif;
+}
+
+.shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.topbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0;
+}
+
+p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.mode {
+  display: inline-grid;
+  grid-template-columns: repeat(4, minmax(80px, 1fr));
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.mode button,
+.segmented button,
+.run {
+  min-height: 40px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mode button:last-child {
+  border-right: 0;
+}
+
+.segmented button:last-child {
+  border-right: 0;
+}
+
+.mode button.active,
+.segmented button.active {
+  background: var(--accent);
+  color: white;
+}
+
+.hint {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.panel,
+.status {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.panel {
+  padding: 18px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+label,
+.label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input,
+select {
+  width: 100%;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 10px;
+  font-size: 14px;
+  background: white;
+  color: var(--text);
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+
+.check-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.check-field label {
+  margin: 0;
+}
+
+.run {
+  width: 100%;
+  margin-top: 4px;
+  border-radius: 4px;
+  background: var(--accent-2);
+  color: white;
+}
+
+.status {
+  min-height: 560px;
+  padding: 18px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.summary > div {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px;
+  min-width: 0;
+}
+
+strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.progress {
+  height: 12px;
+  border-radius: 999px;
+  background: #e8eef2;
+  overflow: hidden;
+}
+
+.progress-row {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.progress-row .label {
+  margin-bottom: 0;
+}
+
+.progress span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: var(--accent);
+  transition: width 180ms ease;
+}
+
+.byte-progress span {
+  background: var(--accent-2);
+}
+
+.events {
+  height: 430px;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.events li {
+  display: grid;
+  grid-template-columns: 120px 130px 1fr;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.events .failed,
+.events .error {
+  color: var(--danger);
+}
+
+.common-staging,
+.publish-only,
+.publish-bundle-only,
+.pack-only,
+.maven-only {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .topbar,
+  .workspace {
+    display: block;
+  }
+
+  .mode {
+    width: 100%;
+    margin-top: 16px;
+  }
+
+  .status {
+    margin-top: 16px;
+  }
+
+  .summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
